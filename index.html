@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مصمم الباترون الذكي | shahdserenly</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #faf7f5;
+            --card-bg: #ffffff;
+            --primary: #5c3a21;
+            --secondary: #80202b;
+            --accent: #d4b8a8;
+            --text-dark: #2c1e16;
+            --text-muted: #7a6a60;
+            --border: #e6dcd5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 0.2rem;
+        }
+
+        header .brand-tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.18);
+            padding: 0.2rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            margin: 1.5rem auto;
+            padding: 0 1rem;
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 1.5rem;
+            flex: 1;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(92, 58, 33, 0.06);
+            border: 1px solid var(--border);
+        }
+
+        .card h2 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--bg-color);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 0.6rem;
+            border: 1px solid var(--border);
+            background: var(--bg-color);
+            color: var(--text-dark);
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            color: var(--text-dark);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.65rem 0.8rem;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 1rem;
+            background: #fdfcfb;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 0.7rem;
+            margin-top: 1.2rem;
+        }
+
+        .btn-primary {
+            flex: 2;
+            padding: 0.8rem;
+            background: var(--secondary);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .btn-secondary {
+            flex: 1;
+            padding: 0.8rem;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .btn-primary:hover, .btn-secondary:hover {
+            opacity: 0.9;
+        }
+
+        .canvas-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #fdfcfb;
+            border: 1px dashed var(--accent);
+            border-radius: 12px;
+            padding: 1rem;
+            overflow: auto;
+        }
+
+        canvas {
+            max-width: 100%;
+            height: auto;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .notes {
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            background: var(--bg-color);
+            padding: 0.8rem;
+            border-radius: 10px;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border);
+            background: #fff;
+            margin-top: 2rem;
+        }
+
+        footer strong {
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>مصمم الباترون الذكي</h1>
+    <span class="brand-tag">@shahdserenly</span>
+</header>
+
+<div class="container">
+    <!-- قسم إدخال المقاسات -->
+    <div class="card">
+        <h2>1. اختاري نوع الباترون والمقاسات (سم)</h2>
+        
+        <div class="tabs">
+            <button class="tab-btn active" onclick="selectPattern('skirt', this)">جيبة (تنورة)</button>
+            <button class="tab-btn" onclick="selectPattern('corset', this)">كورساج / توب</button>
+            <button class="tab-btn" onclick="selectPattern('sleeve', this)">كم أساسي</button>
+        </div>
+
+        <div id="inputs-container"></div>
+
+        <div class="form-group">
+            <label for="seamAllowance">سماح الخياطة (سم)</label>
+            <input type="number" id="seamAllowance" value="1.5" step="0.5" min="0" max="5" oninput="drawPattern()">
+        </div>
+
+        <div class="btn-group">
+            <button class="btn-primary" onclick="drawPattern()">تحديث الرسم</button>
+            <button class="btn-secondary" onclick="downloadPattern()">تحميل صورة PNG</button>
+        </div>
+
+        <div class="notes" id="pattern-notes"></div>
+    </div>
+
+    <!-- قسم عرض الباترون -->
+    <div class="card">
+        <h2>2. معاينة الباترون الهندسي</h2>
+        <div class="canvas-wrapper">
+            <canvas id="patternCanvas" width="600" height="650"></canvas>
+        </div>
+    </div>
+</div>
+
+<footer>
+    تم التصميم والتطوير بواسطة <strong>shahdserenly</strong> &copy; 2026
+</footer>
+
+<script>
+    let currentType = 'skirt';
+
+    const patternConfigs = {
+        skirt: {
+            fields: [
+                { id: 'waist', label: 'دوران الوسط (سم)', value: 70 },
+                { id: 'hip', label: 'دوران أكبر حجم / الأرداف (سم)', value: 96 },
+                { id: 'hipDepth', label: 'طول الجنب (من الوسط للأرداف - سم)', value: 20 },
+                { id: 'length', label: 'الطول الكلي للجيبة (سم)', value: 65 }
+            ],
+            notes: '• الرسم يمثل ربع الباترون (الأمام أو الخلف على متني).\n• الخط المتصل يمثل خط القص الأساسي، والخط المتقطع يمثل سماح الخياطة.'
+        },
+        corset: {
+            fields: [
+                { id: 'bust', label: 'دوران الصدر (سم)', value: 90 },
+                { id: 'waist', label: 'دوران الوسط (سم)', value: 70 },
+                { id: 'shoulder', label: 'عرض الكتفين (سم)', value: 38 },
+                { id: 'bodiceLength', label: 'طول الصدر / الوسط (سم)', value: 42 }
+            ],
+            notes: '• الرسم يمثل ربع الكورساج الأساسي مع بنسة وسط مقترحة (3 سم) لتجسيم الخصر.\n• يضاف 2 سم راحة تلقائية لدوران الصدر.'
+        },
+        sleeve: {
+            fields: [
+                { id: 'armhole', label: 'دوران حردة الإبط الكلي (سم)', value: 44 },
+                { id: 'sleeveLength', label: 'طول الكم الكلي (سم)', value: 58 },
+                { id: 'wrist', label: 'دوران المعصم / الأسورة (سم)', value: 20 },
+                { id: 'capHeight', label: 'ارتفاع طرمبة الكم (سم)', value: 14 }
+            ],
+            notes: '• خط المنتصف يمثل اتجاه نسيج القماش (البرسل).\n• تأكدي من مطابقة منحنى الطرمبة مع حردة الإبط في الكورساج.'
+        }
+    };
+
+    function selectPattern(type, btn) {
+        currentType = type;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderInputs();
+        drawPattern();
+    }
+
+    function renderInputs() {
+        const container = document.getElementById('inputs-container');
+        const config = patternConfigs[currentType];
+        container.innerHTML = '';
+
+        config.fields.forEach(field => {
+            const div = document.createElement('div');
+            div.className = 'form-group';
+            div.innerHTML = `
+                <label for="${field.id}">${field.label}</label>
+                <input type="number" id="${field.id}" value="${field.value}" min="1" oninput="drawPattern()">
+            `;
+            container.appendChild(div);
+        });
+
+        document.getElementById('pattern-notes').innerText = config.notes;
+    }
+
+    function getVal(id) {
+        return parseFloat(document.getElementById(id)?.value) || 0;
+    }
+
+    function drawPattern() {
+        const canvas = document.getElementById('patternCanvas');
+        const ctx = canvas.getContext('2d');
+        const seam = getVal('seamAllowance');
+
+        // مسح اللوحة
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // خلفية شبكة هندسية خفيفة
+        drawGrid(ctx, canvas.width, canvas.height);
+
+        // علامة مائية وهيدر الصورة
+        ctx.fillStyle = '#5c3a21';
+        ctx.font = 'bold 18px Cairo, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText('shahdserenly | باترون هندسي', canvas.width - 25, 35);
+
+        ctx.save();
+        const scale = 5.2; // مقياس الرسم (بكسل لكل سم)
+        const startX = 140;
+        const startY = 85;
+
+        if (currentType === 'skirt') {
+            drawSkirt(ctx, startX, startY, scale, seam);
+        } else if (currentType === 'corset') {
+            drawCorset(ctx, startX, startY, scale, seam);
+        } else if (currentType === 'sleeve') {
+            drawSleeve(ctx, canvas.width / 2, startY, scale, seam);
+        }
+
+        ctx.restore();
+
+        // فوتر الصورة عند التحميل
+        ctx.fillStyle = '#80202b';
+        ctx.font = '600 14px Cairo, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('Designed by @shahdserenly', 25, canvas.height - 20);
+    }
+
+    function drawGrid(ctx, w, h) {
+        ctx.strokeStyle = '#f2ece8';
+        ctx.lineWidth = 1;
+        for (let x = 0; x < w; x += 25) {
+            ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+        }
+        for (let y = 0; y < h; y += 25) {
+            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+        }
+    }
+
+    function drawSkirt(ctx, x, y, s, seam) {
+        const waist = getVal('waist') / 4 + 2; // ربع الوسط + 2 سم بنسة
+        const hip = getVal('hip') / 4 + 1;     // ربع الأرداف + 1 سم راحة
+        const hipDepth = getVal('hipDepth');
+        const len = getVal('length');
+
+        // رسم خط الباترون الأساسي
+        ctx.strokeStyle = '#2c1e16';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(x, y); // نقطة الوسط على المتني
+        ctx.lineTo(x + waist * s, y - 1.5 * s); // خط الوسط مع رفع الجنب 1.5 سم
+        ctx.quadraticCurveTo(x + hip * s, y + (hipDepth * 0.5) * s, x + hip * s, y + hipDepth * s); // منحنى الجنب
+        ctx.lineTo(x + hip * s, y + len * s); // خط الجنب للذيل
+        ctx.lineTo(x, y + len * s); // خط الذيل
+        ctx.closePath();
+        ctx.stroke();
+
+        // رسم سماح الخياطة (خط متقطع)
+        if (seam > 0) {
+            ctx.save();
+            ctx.strokeStyle = '#80202b';
+            ctx.lineWidth = 1.5;
+            ctx.setLineDash([6, 4]);
+            const sm = seam * s;
+            ctx.beginPath();
+            ctx.moveTo(x, y - sm);
+            ctx.lineTo(x + waist * s + sm, y - 1.5 * s - sm);
+            ctx.quadraticCurveTo(x + hip * s + sm, y + (hipDepth * 0.5) * s, x + hip * s + sm, y + hipDepth * s);
+            ctx.lineTo(x + hip * s + sm, y + len * s + sm);
+            ctx.lineTo(x, y + len * s + sm);
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        // كتابة المقاسات التوضيحية
+        drawLabel(ctx, `ربع الوسط: ${waist.toFixed(1)} سم`, x + (waist * s) / 2, y - 22);
+        drawLabel(ctx, `ربع الأرداف: ${hip.toFixed(1)} سم`, x + hip * s + 55, y + hipDepth * s);
+        drawLabel(ctx, `الطول: ${len} سم`, x - 45, y + (len * s) / 2);
+        drawLabel(ctx, 'خط متني (Fold)', x - 45, y + 30);
+    }
+
+    function drawCorset(ctx, x, y, s, seam) {
+        const bust = getVal('bust') / 4 + 1.5;
+        const waist = getVal('waist') / 4 + 3; // شامل البنسة
+        const shoulder = getVal('shoulder') / 2;
+        const len = getVal('bodiceLength');
+        const armholeDepth = len * 0.5;
+        const neckW = shoulder * 0.38;
+        const neckD = neckW + 1;
+
+        ctx.strokeStyle = '#2c1e16';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(x, y + neckD * s); // بداية حردة الرقبة على المتني
+        ctx.quadraticCurveTo(x + neckW * s * 0.8, y + neckD * s * 0.8, x + neckW * s, y); // حردة الرقبة
+        ctx.lineTo(x + shoulder * s, y + 2 * s); // ميل الكتف
+        ctx.quadraticCurveTo(x + shoulder * s * 0.9, y + armholeDepth * s * 0.7, x + bust * s, y + armholeDepth * s); // حردة الإبط
+        ctx.lineTo(x + waist * s, y + len * s); // خط الجنب للوسط
+        ctx.lineTo(x, y + len * s); // خط الوسط
+        ctx.closePath();
+        ctx.stroke();
+
+        // رسم بنسة الوسط
+        const dartX = x + (waist * s) * 0.45;
+        ctx.strokeStyle = '#80202b';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(dartX - 1.5 * s, y + len * s);
+        ctx.lineTo(dartX, y + (armholeDepth + 3) * s);
+        ctx.lineTo(dartX + 1.5 * s, y + len * s);
+        ctx.stroke();
+
+        // سماح الخياطة
+        if (seam > 0) {
+            ctx.save();
+            ctx.strokeStyle = '#80202b';
+            ctx.setLineDash([6, 4]);
+            const sm = seam * s;
+            ctx.strokeRect(x, y - sm, bust * s + sm, len * s + sm * 2);
+            ctx.restore();
+        }
+
+        drawLabel(ctx, `ربع الصدر: ${bust.toFixed(1)} سم`, x + bust * s + 60, y + armholeDepth * s);
+        drawLabel(ctx, `ربع الوسط: ${waist.toFixed(1)} سم`, x + waist * s + 60, y + len * s);
+        drawLabel(ctx, `طول الصدر: ${len} سم`, x - 50, y + (len * s) / 2);
+    }
+
+    function drawSleeve(ctx, centerX, y, s, seam) {
+        const armhole = getVal('armhole');
+        const len = getVal('sleeveLength');
+        const wrist = getVal('wrist');
+        const capH = getVal('capHeight');
+        const halfWidth = (armhole * 0.42);
+
+        ctx.strokeStyle = '#2c1e16';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(centerX, y); // رأس الكم
+        // منحنى الطرمبة يمين
+        ctx.bezierCurveTo(centerX + halfWidth * s * 0.5, y, centerX + halfWidth * s * 0.6, y + capH * s, centerX + halfWidth * s, y + capH * s);
+        // جنب الكم يمين
+        ctx.lineTo(centerX + (wrist / 2) * s, y + len * s);
+        // أسورة الكم
+        ctx.lineTo(centerX - (wrist / 2) * s, y + len * s);
+        // جنب الكم يسار
+        ctx.lineTo(centerX - halfWidth * s, y + capH * s);
+        // منحنى الطرمبة يسار
+        ctx.bezierCurveTo(centerX - halfWidth * s * 0.6, y + capH * s, centerX - halfWidth * s * 0.5, y, centerX, y);
+        ctx.stroke();
+
+        // خط منتصف الكم (اتجاه النسيج)
+        ctx.save();
+        ctx.strokeStyle = '#5c3a21';
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(centerX, y);
+        ctx.lineTo(centerX, y + len * s);
+        ctx.stroke();
+        ctx.restore();
+
+        drawLabel(ctx, `ارتفاع الطرمبة: ${capH} سم`, centerX + halfWidth * s + 65, y + (capH * s) / 2);
+        drawLabel(ctx, `دوران المعصم: ${wrist} سم`, centerX, y + len * s + 22);
+        drawLabel(ctx, `طول الكم: ${len} سم`, centerX - halfWidth * s - 50, y + (len * s) / 2);
+    }
+
+    function drawLabel(ctx, text, x, y) {
+        ctx.fillStyle = '#5c3a21';
+        ctx.font = 'bold 12px Cairo, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(text, x, y);
+    }
+
+    function downloadPattern() {
+        const canvas = document.getElementById('patternCanvas');
+        const link = document.createElement('a');
+        link.download = `shahdserenly-pattern-${currentType}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+    }
+
+    // التشغيل المبدئي
+    renderInputs();
+    drawPattern();
+</script>
+
+</body>
+</html>
