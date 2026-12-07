@@ -3,18 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مصمم الباترون الذكي | shahdserenly</title>
+    <title>أتيليه الباترون الذكي | @shahdserenly</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-color: #faf7f5;
+            --bg-color: #f7f4f0;
             --card-bg: #ffffff;
-            --primary: #5c3a21;
-            --secondary: #80202b;
-            --accent: #d4b8a8;
-            --text-dark: #2c1e16;
-            --text-muted: #7a6a60;
-            --border: #e6dcd5;
+            --primary: #3b2d26;
+            --secondary: #7a232e;
+            --accent: #e8dfd5;
+            --text-dark: #241b17;
+            --text-muted: #6e6059;
+            --border: #dfd6cc;
         }
 
         * {
@@ -32,79 +32,80 @@
             flex-direction: column;
         }
 
+        /* Header */
         header {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: #fff;
-            padding: 1.5rem 1rem;
-            text-align: center;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        }
-
-        header h1 {
-            font-size: 1.6rem;
-            font-weight: 800;
-            margin-bottom: 0.2rem;
-        }
-
-        header .brand-tag {
-            display: inline-block;
-            background: rgba(255, 255, 255, 0.18);
-            padding: 0.2rem 0.9rem;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            letter-spacing: 1px;
-            font-weight: 600;
-        }
-
-        .container {
-            max-width: 1100px;
-            width: 100%;
-            margin: 1.5rem auto;
-            padding: 0 1rem;
-            display: grid;
-            grid-template-columns: 1fr 1.4fr;
-            gap: 1.5rem;
-            flex: 1;
-        }
-
-        @media (max-width: 768px) {
-            .container {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .card {
             background: var(--card-bg);
-            border-radius: 16px;
-            padding: 1.5rem;
-            box-shadow: 0 4px 15px rgba(92, 58, 33, 0.06);
-            border: 1px solid var(--border);
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
         }
 
-        .card h2 {
-            font-size: 1.2rem;
+        .brand-box {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+
+        .brand-title h1 {
+            font-size: 1.25rem;
+            font-weight: 800;
             color: var(--primary);
-            margin-bottom: 1rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 2px solid var(--bg-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
         }
 
-        .tabs {
+        .brand-badge {
+            background: #f3ece4;
+            color: var(--secondary);
+            font-size: 0.8rem;
+            padding: 0.1rem 0.6rem;
+            border-radius: 15px;
+            border: 1px solid #e0d3c5;
+        }
+
+        .brand-title p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Tabs */
+        .nav-tabs {
             display: flex;
             gap: 0.5rem;
-            margin-bottom: 1.2rem;
+            overflow-x: auto;
+            padding: 0.8rem 1rem;
+            background: #fdfbf9;
+            border-bottom: 1px solid var(--border);
         }
 
         .tab-btn {
-            flex: 1;
-            padding: 0.6rem;
-            border: 1px solid var(--border);
-            background: var(--bg-color);
-            color: var(--text-dark);
+            padding: 0.55rem 1.1rem;
             border-radius: 10px;
-            cursor: pointer;
+            border: 1px solid var(--border);
+            background: #fff;
+            color: var(--text-dark);
             font-weight: 700;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
+            cursor: pointer;
+            white-space: nowrap;
             transition: all 0.2s;
         }
 
@@ -114,419 +115,534 @@
             border-color: var(--primary);
         }
 
-        .form-group {
+        /* Main Layout */
+        .main-grid {
+            max-width: 1300px;
+            width: 100%;
+            margin: 1rem auto;
+            padding: 0 1rem;
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 1.2rem;
+            flex: 1;
+        }
+
+        @media (max-width: 900px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .panel {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        }
+
+        .panel-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--primary);
             margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--accent);
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.7rem;
+        }
+
+        .form-group {
+            margin-bottom: 0.7rem;
+        }
+
+        .form-group.full {
+            grid-column: span 2;
         }
 
         .form-group label {
             display: block;
-            font-size: 0.9rem;
-            font-weight: 600;
-            margin-bottom: 0.3rem;
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
             color: var(--text-dark);
         }
 
         .form-group input {
             width: 100%;
-            padding: 0.65rem 0.8rem;
+            padding: 0.5rem 0.7rem;
             border: 1px solid var(--border);
-            border-radius: 10px;
-            font-size: 1rem;
-            background: #fdfcfb;
-            transition: border-color 0.2s;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            background: #faf8f6;
         }
 
         .form-group input:focus {
             outline: none;
             border-color: var(--secondary);
+            background: #fff;
         }
 
-        .btn-group {
-            display: flex;
-            gap: 0.7rem;
-            margin-top: 1.2rem;
-        }
-
-        .btn-primary {
-            flex: 2;
-            padding: 0.8rem;
-            background: var(--secondary);
-            color: #fff;
-            border: none;
-            border-radius: 10px;
-            font-size: 1rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: opacity 0.2s;
-        }
-
-        .btn-secondary {
-            flex: 1;
-            padding: 0.8rem;
-            background: var(--primary);
-            color: #fff;
-            border: none;
-            border-radius: 10px;
-            font-size: 0.95rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: opacity 0.2s;
-        }
-
-        .btn-primary:hover, .btn-secondary:hover {
-            opacity: 0.9;
-        }
-
-        .canvas-wrapper {
+        /* Action Buttons */
+        .actions-bar {
             display: flex;
             flex-direction: column;
+            gap: 0.6rem;
+            margin-top: 1rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1rem;
+            border-radius: 10px;
+            border: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
             align-items: center;
             justify-content: center;
-            background: #fdfcfb;
-            border: 1px dashed var(--accent);
-            border-radius: 12px;
-            padding: 1rem;
+            gap: 0.5rem;
+            transition: opacity 0.2s;
+        }
+
+        .btn:hover { opacity: 0.92; }
+
+        .btn-red {
+            background: var(--secondary);
+            color: #fff;
+        }
+
+        .btn-dark {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn-outline {
+            background: #f5efe8;
+            color: var(--primary);
+            border: 1px solid var(--border);
+        }
+
+        .info-box {
+            margin-top: 1rem;
+            background: #f7f3ee;
+            border: 1px solid #e6ddd3;
+            border-radius: 10px;
+            padding: 0.8rem;
+            font-size: 0.8rem;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        /* Canvas Area */
+        .canvas-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .zoom-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: #f7f4f0;
+            padding: 0.3rem 0.6rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .zoom-btn {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.2rem 0.6rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .canvas-container {
+            width: 100%;
+            height: 620px;
             overflow: auto;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #fff;
+            position: relative;
+            cursor: grab;
+        }
+
+        .canvas-container:active {
+            cursor: grabbing;
         }
 
         canvas {
-            max-width: 100%;
-            height: auto;
-            background: #ffffff;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            display: block;
+            transform-origin: top right;
         }
 
-        .notes {
-            margin-top: 1rem;
-            font-size: 0.85rem;
+        .scale-legend {
+            margin-top: 0.7rem;
+            background: #faf7f4;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.5rem 0.8rem;
+            font-size: 0.8rem;
+            text-align: center;
             color: var(--text-muted);
-            background: var(--bg-color);
-            padding: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Modal for A4 Tiled Print */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.65);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal.open {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #fff;
+            border-radius: 16px;
+            max-width: 850px;
+            width: 100%;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            padding: 1rem 1.5rem;
+            background: var(--primary);
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-body {
+            padding: 1.2rem;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .tiles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .tile-card {
+            border: 1px solid var(--border);
             border-radius: 10px;
-            line-height: 1.6;
+            padding: 0.6rem;
+            text-align: center;
+            background: #faf8f6;
+        }
+
+        .tile-card img {
+            width: 100%;
+            border: 1px solid #ccc;
+            background: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .tile-title {
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            color: var(--primary);
         }
 
         footer {
             text-align: center;
-            padding: 1.2rem;
+            padding: 1rem;
+            font-size: 0.85rem;
             color: var(--text-muted);
-            font-size: 0.9rem;
             border-top: 1px solid var(--border);
             background: #fff;
-            margin-top: 2rem;
-        }
-
-        footer strong {
-            color: var(--primary);
+            margin-top: 1.5rem;
         }
     </style>
 </head>
 <body>
 
 <header>
-    <h1>مصمم الباترون الذكي</h1>
-    <span class="brand-tag">@shahdserenly</span>
+    <div class="brand-box">
+        <div class="logo-icon">✂️</div>
+        <div class="brand-title">
+            <h1>أتيليه الباترون الذكي <span class="brand-badge">@shahdserenly</span></h1>
+            <p>استوديو رسم الباترونات الهندسية الأساسية بمقاسات حقيقية • تصميم shahdserenly</p>
+        </div>
+    </div>
 </header>
 
-<div class="container">
-    <!-- قسم إدخال المقاسات -->
-    <div class="card">
-        <h2>1. اختاري نوع الباترون والمقاسات (سم)</h2>
-        
-        <div class="tabs">
-            <button class="tab-btn active" onclick="selectPattern('skirt', this)">جيبة (تنورة)</button>
-            <button class="tab-btn" onclick="selectPattern('corset', this)">كورساج / توب</button>
-            <button class="tab-btn" onclick="selectPattern('sleeve', this)">كم أساسي</button>
+<div class="nav-tabs">
+    <button class="tab-btn active" onclick="switchPattern('bodice', this)">1. الكورساج الأساسي (أمام وخلف)</button>
+    <button class="tab-btn" onclick="switchPattern('skirt', this)">2. الجيبة الأساسية (التنورة)</button>
+    <button class="tab-btn" onclick="switchPattern('sleeve', this)">3. الكم الأساسي</button>
+</div>
+
+<div class="main-grid">
+    <!-- لوحة المقاسات -->
+    <div class="panel">
+        <div class="panel-title">إدخال المقاسات الحقيقية (سم)</div>
+        <div class="input-grid" id="inputs-box"></div>
+
+        <div class="input-grid" style="margin-top: 0.5rem;">
+            <div class="form-group">
+                <label>مقدار البراح الكلي (سم)</label>
+                <input type="number" id="ease" value="4" step="0.5" min="0" max="20" oninput="renderAll()">
+            </div>
+            <div class="form-group">
+                <label>سماحية الخياطة (سم)</label>
+                <input type="number" id="seam" value="1.5" step="0.5" min="0" max="5" oninput="renderAll()">
+            </div>
         </div>
 
-        <div id="inputs-container"></div>
-
-        <div class="form-group">
-            <label for="seamAllowance">سماح الخياطة (سم)</label>
-            <input type="number" id="seamAllowance" value="1.5" step="0.5" min="0" max="5" oninput="drawPattern()">
+        <div class="actions-bar">
+            <button class="btn btn-red" onclick="downloadFullPNG()">📥 حفظ الباترون كامل (PNG)</button>
+            <button class="btn btn-dark" onclick="openTiledModal()">🖨️ تقسيم لصفحات A4 (للطباعة واللزق)</button>
         </div>
 
-        <div class="btn-group">
-            <button class="btn-primary" onclick="drawPattern()">تحديث الرسم</button>
-            <button class="btn-secondary" onclick="downloadPattern()">تحميل صورة PNG</button>
-        </div>
-
-        <div class="notes" id="pattern-notes"></div>
+        <div class="info-box" id="tech-notes"></div>
     </div>
 
-    <!-- قسم عرض الباترون -->
-    <div class="card">
-        <h2>2. معاينة الباترون الهندسي</h2>
-        <div class="canvas-wrapper">
-            <canvas id="patternCanvas" width="600" height="650"></canvas>
+    <!-- لوحة الرسم الهندسي -->
+    <div class="panel">
+        <div class="canvas-header">
+            <div class="zoom-controls">
+                <button class="zoom-btn" onclick="changeZoom(-0.15)">-</button>
+                <span id="zoom-label" style="font-weight:700; font-size:0.85rem; min-width:45px; text-align:center;">100%</span>
+                <button class="zoom-btn" onclick="changeZoom(0.15)">+</button>
+                <button class="zoom-btn" onclick="resetZoom()">توسيط</button>
+            </div>
+            <div style="font-size:0.82rem; font-weight:700; color:var(--secondary);">
+                مقياس حقيقي: 1 سم = 10 بكسل على اللوحة
+            </div>
+        </div>
+
+        <div class="canvas-container" id="canvas-scroller">
+            <canvas id="atelierCanvas"></canvas>
+        </div>
+
+        <div class="scale-legend">
+            مقياس الشبكة: كل مربع صغير = 1 سم | كل مربع كبير = 5 سم • الخط المتصل = خط القص الأساسي | المتقطع = سماح الخياطة
+        </div>
+    </div>
+</div>
+
+<!-- نافذة تقسيم الباترون لصفحات A4 -->
+<div class="modal" id="tilesModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 style="font-size:1.05rem;">🖨️ تقسيم الباترون لصفحات A4 بمقياس 1:1 حقيقي</h3>
+            <button onclick="closeTiledModal()" style="background:none; border:none; color:#fff; font-size:1.3rem; cursor:pointer;">✕</button>
+        </div>
+        <div class="modal-body">
+            <div style="background:#fdf6ec; border:1px solid #e6d3b8; padding:0.8rem; border-radius:10px; font-size:0.85rem; line-height:1.6;">
+                <strong>طريقة الطباعة والتجميع:</strong><br>
+                1. حمّلي كل الأجزاء بالأسفل (أو اضغطي تحميل الكل).<br>
+                2. عند الطباعة في المكتبة أو الطابعة، تأكدي من اختيار <strong>Actual Size (100%)</strong> وعدم اختيار Fit to Page.<br>
+                3. طابقي علامات الزائد <strong>(+)</strong> وأرقام الصفوف والأعمدة <strong>(صف 1 - عمود 1)</strong> والزقي الورق ببعضه.
+            </div>
+            <div style="margin-top:0.8rem; display:flex; gap:0.6rem; flex-wrap:wrap;">
+                <button class="btn btn-red" onclick="downloadAllTiles()">📥 تحميل جميع صفحات A4 دفعة واحدة</button>
+            </div>
+            <div class="tiles-grid" id="tiles-container"></div>
         </div>
     </div>
 </div>
 
 <footer>
-    تم التصميم والتطوير بواسطة <strong>shahdserenly</strong> &copy; 2026
+    أتيليه الباترون الذكي — أداة هندسية لرسم الباترونات الأساسية بدقة السنتيمتر<br>
+    تصميم وتطوير: <strong>shahdserenly</strong> &copy; 2026
 </footer>
 
 <script>
-    let currentType = 'skirt';
+    let currentMode = 'bodice';
+    let zoomLevel = 1.0;
+    // مقياس الرسم الأساسي: 1 سم = 10 بكسل (دقة عالية جداً للرسم والتقطيع)
+    const PX_PER_CM = 10;
 
-    const patternConfigs = {
+    const specs = {
+        bodice: {
+            fields: [
+                { id: 'bust', label: 'دوران الصدر (سم)', val: 92 },
+                { id: 'waist', label: 'دوران الوسط (سم)', val: 72 },
+                { id: 'neck', label: 'دوران الرقبة (سم)', val: 38 },
+                { id: 'shoulder', label: 'عرض الكتف (سم)', val: 12.5 },
+                { id: 'backLen', label: 'طول الظهر (سم)', val: 40 },
+                { id: 'frontLen', label: 'طول الأمام (سم)', val: 43 }
+            ],
+            notes: () => {
+                const bust = getNum('bust') + getNum('ease');
+                const frontQ = (bust / 4 + 1).toFixed(1);
+                const backQ = (bust / 4 - 1).toFixed(1);
+                return `• <strong>توزيع الصدر بالبراح:</strong> ربع الأمام = ${frontQ} سم | ربع الخلف = ${backQ} سم.<br>
+                        • <strong>توزيع بنسات الوسط:</strong> بنسة الخلف 3.5 سم | بنسة الأمام 4 سم لتجسيم الخصر.<br>
+                        • <strong>حردة الرقبة:</strong> الخلف على متني القماش، والأمام أعمق بمقدار 1.5 سم.`;
+            }
+        },
         skirt: {
             fields: [
-                { id: 'waist', label: 'دوران الوسط (سم)', value: 70 },
-                { id: 'hip', label: 'دوران أكبر حجم / الأرداف (سم)', value: 96 },
-                { id: 'hipDepth', label: 'طول الجنب (من الوسط للأرداف - سم)', value: 20 },
-                { id: 'length', label: 'الطول الكلي للجيبة (سم)', value: 65 }
+                { id: 'waist', label: 'دوران الوسط (سم)', val: 72 },
+                { id: 'hip', label: 'دوران أكبر حجم (سم)', val: 98 },
+                { id: 'hipDepth', label: 'طول الجنب (سم)', val: 20 },
+                { id: 'skirtLen', label: 'طول الجيبة الكلي (سم)', val: 65 }
             ],
-            notes: '• الرسم يمثل ربع الباترون (الأمام أو الخلف على متني).\n• الخط المتصل يمثل خط القص الأساسي، والخط المتقطع يمثل سماح الخياطة.'
-        },
-        corset: {
-            fields: [
-                { id: 'bust', label: 'دوران الصدر (سم)', value: 90 },
-                { id: 'waist', label: 'دوران الوسط (سم)', value: 70 },
-                { id: 'shoulder', label: 'عرض الكتفين (سم)', value: 38 },
-                { id: 'bodiceLength', label: 'طول الصدر / الوسط (سم)', value: 42 }
-            ],
-            notes: '• الرسم يمثل ربع الكورساج الأساسي مع بنسة وسط مقترحة (3 سم) لتجسيم الخصر.\n• يضاف 2 سم راحة تلقائية لدوران الصدر.'
+            notes: () => {
+                const hip = getNum('hip') + getNum('ease');
+                return `• <strong>الأمام والخلف:</strong> يرسم الباترون بنصف العرض الكلي (ربع أمام + ربع خلف).<br>
+                        • <strong>البنسات:</strong> بنسة وسط أمامية (2.5 سم) وخلفية (3.5 سم) مع رفع خط الجنب 1.5 سم لضبط الدوران.`;
+            }
         },
         sleeve: {
             fields: [
-                { id: 'armhole', label: 'دوران حردة الإبط الكلي (سم)', value: 44 },
-                { id: 'sleeveLength', label: 'طول الكم الكلي (سم)', value: 58 },
-                { id: 'wrist', label: 'دوران المعصم / الأسورة (سم)', value: 20 },
-                { id: 'capHeight', label: 'ارتفاع طرمبة الكم (سم)', value: 14 }
+                { id: 'armhole', label: 'دوران حردة الإبط الكلي (سم)', val: 44 },
+                { id: 'sleeveLen', label: 'طول الكم الكلي (سم)', val: 58 },
+                { id: 'wrist', label: 'دوران المعصم (سم)', val: 20 },
+                { id: 'capH', label: 'ارتفاع طرمبة الكم (سم)', val: 14.5 }
             ],
-            notes: '• خط المنتصف يمثل اتجاه نسيج القماش (البرسل).\n• تأكدي من مطابقة منحنى الطرمبة مع حردة الإبط في الكورساج.'
+            notes: () => `• <strong>اتجاه النسيج:</strong> خط المنتصف الطولي يوضع موازياً لبرسل القماش تماماً.<br>
+                          • <strong>ضبط الطرمبة:</strong> منحنى الأمام أعمق قليلاً من منحنى الخلف لمطابقة حردة إبط الكورساج.`
         }
     };
 
-    function selectPattern(type, btn) {
-        currentType = type;
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        renderInputs();
-        drawPattern();
-    }
-
-    function renderInputs() {
-        const container = document.getElementById('inputs-container');
-        const config = patternConfigs[currentType];
-        container.innerHTML = '';
-
-        config.fields.forEach(field => {
-            const div = document.createElement('div');
-            div.className = 'form-group';
-            div.innerHTML = `
-                <label for="${field.id}">${field.label}</label>
-                <input type="number" id="${field.id}" value="${field.value}" min="1" oninput="drawPattern()">
-            `;
-            container.appendChild(div);
-        });
-
-        document.getElementById('pattern-notes').innerText = config.notes;
-    }
-
-    function getVal(id) {
+    function getNum(id) {
         return parseFloat(document.getElementById(id)?.value) || 0;
     }
 
-    function drawPattern() {
-        const canvas = document.getElementById('patternCanvas');
-        const ctx = canvas.getContext('2d');
-        const seam = getVal('seamAllowance');
-
-        // مسح اللوحة
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        // خلفية شبكة هندسية خفيفة
-        drawGrid(ctx, canvas.width, canvas.height);
-
-        // علامة مائية وهيدر الصورة
-        ctx.fillStyle = '#5c3a21';
-        ctx.font = 'bold 18px Cairo, sans-serif';
-        ctx.textAlign = 'right';
-        ctx.fillText('shahdserenly | باترون هندسي', canvas.width - 25, 35);
-
-        ctx.save();
-        const scale = 5.2; // مقياس الرسم (بكسل لكل سم)
-        const startX = 140;
-        const startY = 85;
-
-        if (currentType === 'skirt') {
-            drawSkirt(ctx, startX, startY, scale, seam);
-        } else if (currentType === 'corset') {
-            drawCorset(ctx, startX, startY, scale, seam);
-        } else if (currentType === 'sleeve') {
-            drawSleeve(ctx, canvas.width / 2, startY, scale, seam);
-        }
-
-        ctx.restore();
-
-        // فوتر الصورة عند التحميل
-        ctx.fillStyle = '#80202b';
-        ctx.font = '600 14px Cairo, sans-serif';
-        ctx.textAlign = 'left';
-        ctx.fillText('Designed by @shahdserenly', 25, canvas.height - 20);
+    function switchPattern(mode, btn) {
+        currentMode = mode;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        buildInputs();
+        renderAll();
     }
 
-    function drawGrid(ctx, w, h) {
-        ctx.strokeStyle = '#f2ece8';
+    function buildInputs() {
+        const box = document.getElementById('inputs-box');
+        box.innerHTML = '';
+        specs[currentMode].fields.forEach(f => {
+            box.innerHTML += `
+                <div class="form-group">
+                    <label for="${f.id}">${f.label}</label>
+                    <input type="number" id="${f.id}" value="${f.val}" step="0.5" min="1" oninput="renderAll()">
+                </div>
+            `;
+        });
+    }
+
+    function changeZoom(delta) {
+        zoomLevel = Math.min(1.6, Math.max(0.45, zoomLevel + delta));
+        applyZoom();
+    }
+
+    function resetZoom() {
+        zoomLevel = 1.0;
+        applyZoom();
+    }
+
+    function applyZoom() {
+        const canvas = document.getElementById('atelierCanvas');
+        canvas.style.transform = `scale(${zoomLevel})`;
+        document.getElementById('zoom-label').innerText = `${Math.round(zoomLevel * 100)}%`;
+    }
+
+    function renderAll() {
+        document.getElementById('tech-notes').innerHTML = specs[currentMode].notes();
+        const canvas = document.getElementById('atelierCanvas');
+        const ctx = canvas.getContext('2d');
+        const seam = getNum('seam');
+        const ease = getNum('ease');
+
+        // تحديد أبعاد اللوحة بناءً على مقاسات الباترون الحقيقية (بالسنتيمتر * 10 بكسل)
+        let widthCm = 75;
+        let heightCm = 68;
+
+        if (currentMode === 'bodice') {
+            const bust = getNum('bust') + ease;
+            const maxLen = Math.max(getNum('frontLen'), getNum('backLen'));
+            widthCm = Math.ceil(bust / 2 + 22);
+            heightCm = Math.ceil(maxLen + 20);
+        } else if (currentMode === 'skirt') {
+            const hip = getNum('hip') + ease;
+            widthCm = Math.ceil(hip / 2 + 22);
+            heightCm = Math.ceil(getNum('skirtLen') + 20);
+        } else if (currentMode === 'sleeve') {
+            widthCm = Math.ceil(getNum('armhole') + 22);
+            heightCm = Math.ceil(getNum('sleeveLen') + 20);
+        }
+
+        canvas.width = widthCm * PX_PER_CM;
+        canvas.height = heightCm * PX_PER_CM;
+
+        // خلفية بيضاء وشبكة 1 سم و 5 سم
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        drawArchitecturalGrid(ctx, canvas.width, canvas.height);
+
+        // ترويسة اللوحة
+        ctx.fillStyle = '#3b2d26';
+        ctx.font = 'bold 16px Cairo, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText('shahdserenly | Atelier Pattern Studio', canvas.width - 30, 32);
+
+        if (currentMode === 'bodice') {
+            drawRealBodice(ctx, seam, ease);
+        } else if (currentMode === 'skirt') {
+            drawRealSkirt(ctx, seam, ease);
+        } else if (currentMode === 'sleeve') {
+            drawRealSleeve(ctx, seam);
+        }
+
+        // تذييل اللوحة
+        ctx.fillStyle = '#7a232e';
+        ctx.font = 'bold 13px Cairo, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(`باترون ${getArabicModeName()} • البراح: +${ease} سم • سماحية الخياطة: ${seam} سم | @shahdserenly`, 30, canvas.height - 18);
+
+        applyZoom();
+    }
+
+    function getArabicModeName() {
+        if (currentMode === 'bodice') return 'الكورساج الأساسي (أمام وخلف)';
+        if (currentMode === 'skirt') return 'الجيبة الأساسية (أمام وخلف)';
+        return 'الكم الأساسي';
+    }
+
+    function drawArchitecturalGrid(ctx, w, h) {
+        // خطوط 1 سم
+        ctx.strokeStyle = '#f1ece7';
         ctx.lineWidth = 1;
-        for (let x = 0; x < w; x += 25) {
+        for (let x = 0; x <= w; x += PX_PER_CM) {
             ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
         }
-        for (let y = 0; y < h; y += 25) {
+        for (let y = 0; y <= h; y += PX_PER_CM) {
             ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
         }
-    }
-
-    function drawSkirt(ctx, x, y, s, seam) {
-        const waist = getVal('waist') / 4 + 2; // ربع الوسط + 2 سم بنسة
-        const hip = getVal('hip') / 4 + 1;     // ربع الأرداف + 1 سم راحة
-        const hipDepth = getVal('hipDepth');
-        const len = getVal('length');
-
-        // رسم خط الباترون الأساسي
-        ctx.strokeStyle = '#2c1e16';
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.moveTo(x, y); // نقطة الوسط على المتني
-        ctx.lineTo(x + waist * s, y - 1.5 * s); // خط الوسط مع رفع الجنب 1.5 سم
-        ctx.quadraticCurveTo(x + hip * s, y + (hipDepth * 0.5) * s, x + hip * s, y + hipDepth * s); // منحنى الجنب
-        ctx.lineTo(x + hip * s, y + len * s); // خط الجنب للذيل
-        ctx.lineTo(x, y + len * s); // خط الذيل
-        ctx.closePath();
-        ctx.stroke();
-
-        // رسم سماح الخياطة (خط متقطع)
-        if (seam > 0) {
-            ctx.save();
-            ctx.strokeStyle = '#80202b';
-            ctx.lineWidth = 1.5;
-            ctx.setLineDash([6, 4]);
-            const sm = seam * s;
-            ctx.beginPath();
-            ctx.moveTo(x, y - sm);
-            ctx.lineTo(x + waist * s + sm, y - 1.5 * s - sm);
-            ctx.quadraticCurveTo(x + hip * s + sm, y + (hipDepth * 0.5) * s, x + hip * s + sm, y + hipDepth * s);
-            ctx.lineTo(x + hip * s + sm, y + len * s + sm);
-            ctx.lineTo(x, y + len * s + sm);
-            ctx.stroke();
-            ctx.restore();
-        }
-
-        // كتابة المقاسات التوضيحية
-        drawLabel(ctx, `ربع الوسط: ${waist.toFixed(1)} سم`, x + (waist * s) / 2, y - 22);
-        drawLabel(ctx, `ربع الأرداف: ${hip.toFixed(1)} سم`, x + hip * s + 55, y + hipDepth * s);
-        drawLabel(ctx, `الطول: ${len} سم`, x - 45, y + (len * s) / 2);
-        drawLabel(ctx, 'خط متني (Fold)', x - 45, y + 30);
-    }
-
-    function drawCorset(ctx, x, y, s, seam) {
-        const bust = getVal('bust') / 4 + 1.5;
-        const waist = getVal('waist') / 4 + 3; // شامل البنسة
-        const shoulder = getVal('shoulder') / 2;
-        const len = getVal('bodiceLength');
-        const armholeDepth = len * 0.5;
-        const neckW = shoulder * 0.38;
-        const neckD = neckW + 1;
-
-        ctx.strokeStyle = '#2c1e16';
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.moveTo(x, y + neckD * s); // بداية حردة الرقبة على المتني
-        ctx.quadraticCurveTo(x + neckW * s * 0.8, y + neckD * s * 0.8, x + neckW * s, y); // حردة الرقبة
-        ctx.lineTo(x + shoulder * s, y + 2 * s); // ميل الكتف
-        ctx.quadraticCurveTo(x + shoulder * s * 0.9, y + armholeDepth * s * 0.7, x + bust * s, y + armholeDepth * s); // حردة الإبط
-        ctx.lineTo(x + waist * s, y + len * s); // خط الجنب للوسط
-        ctx.lineTo(x, y + len * s); // خط الوسط
-        ctx.closePath();
-        ctx.stroke();
-
-        // رسم بنسة الوسط
-        const dartX = x + (waist * s) * 0.45;
-        ctx.strokeStyle = '#80202b';
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(dartX - 1.5 * s, y + len * s);
-        ctx.lineTo(dartX, y + (armholeDepth + 3) * s);
-        ctx.lineTo(dartX + 1.5 * s, y + len * s);
-        ctx.stroke();
-
-        // سماح الخياطة
-        if (seam > 0) {
-            ctx.save();
-            ctx.strokeStyle = '#80202b';
-            ctx.setLineDash([6, 4]);
-            const sm = seam * s;
-            ctx.strokeRect(x, y - sm, bust * s + sm, len * s + sm * 2);
-            ctx.restore();
-        }
-
-        drawLabel(ctx, `ربع الصدر: ${bust.toFixed(1)} سم`, x + bust * s + 60, y + armholeDepth * s);
-        drawLabel(ctx, `ربع الوسط: ${waist.toFixed(1)} سم`, x + waist * s + 60, y + len * s);
-        drawLabel(ctx, `طول الصدر: ${len} سم`, x - 50, y + (len * s) / 2);
-    }
-
-    function drawSleeve(ctx, centerX, y, s, seam) {
-        const armhole = getVal('armhole');
-        const len = getVal('sleeveLength');
-        const wrist = getVal('wrist');
-        const capH = getVal('capHeight');
-        const halfWidth = (armhole * 0.42);
-
-        ctx.strokeStyle = '#2c1e16';
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.moveTo(centerX, y); // رأس الكم
-        // منحنى الطرمبة يمين
-        ctx.bezierCurveTo(centerX + halfWidth * s * 0.5, y, centerX + halfWidth * s * 0.6, y + capH * s, centerX + halfWidth * s, y + capH * s);
-        // جنب الكم يمين
-        ctx.lineTo(centerX + (wrist / 2) * s, y + len * s);
-        // أسورة الكم
-        ctx.lineTo(centerX - (wrist / 2) * s, y + len * s);
-        // جنب الكم يسار
-        ctx.lineTo(centerX - halfWidth * s, y + capH * s);
-        // منحنى الطرمبة يسار
-        ctx.bezierCurveTo(centerX - halfWidth * s * 0.6, y + capH * s, centerX - halfWidth * s * 0.5, y, centerX, y);
-        ctx.stroke();
-
-        // خط منتصف الكم (اتجاه النسيج)
-        ctx.save();
-        ctx.strokeStyle = '#5c3a21';
+        // خطوط 5 سم
+        ctx.strokeStyle = '#dfd6cc';
         ctx.lineWidth = 1.2;
-        ctx.setLineDash([4, 4]);
-        ctx.beginPath();
-        ctx.moveTo(centerX, y);
-        ctx.lineTo(centerX, y + len * s);
-        ctx.stroke();
-        ctx.restore();
-
-        drawLabel(ctx, `ارتفاع الطرمبة: ${capH} سم`, centerX + halfWidth * s + 65, y + (capH * s) / 2);
-        drawLabel(ctx, `دوران المعصم: ${wrist} سم`, centerX, y + len * s + 22);
-        drawLabel(ctx, `طول الكم: ${len} سم`, centerX - halfWidth * s - 50, y + (len * s) / 2);
-    }
-
-    function drawLabel(ctx, text, x, y) {
-        ctx.fillStyle = '#5c3a21';
-        ctx.font = 'bold 12px Cairo, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(text, x, y);
-    }
-
-    function downloadPattern() {
-        const canvas = document.getElementById('patternCanvas');
-        const link = document.createElement('a');
-        link.download = `shahdserenly-pattern-${currentType}.png`;
-        link.href = canvas.toDataURL('image/png');
-        link.click();
-    }
-
-    // التشغيل المبدئي
-    renderInputs();
-    drawPattern();
-</script>
-
-</body>
-</html>
+        for (let x = 0; x <= w; x += PX_PER_CM * 5) {
+            ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+        }
+        for (let y = 
